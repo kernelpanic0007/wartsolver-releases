@@ -3,6 +3,28 @@
 Notable changes to the public **wartsolver** release bundles, newest first.
 Each version's downloads are on the [Releases](../../releases) page.
 
+## 0.1.299 — 2026-11-15 · Windows x64 + Linux x64
+
+Both platforms ship the same build. No GPU, algorithm or protocol change.
+
+### Changed
+- **CPU Verus candidates are no longer thrown away when the pool rolls extranonce2.**
+  Candidates already queued for the job being replaced used to be dropped unverified
+  on every job change. When only extranonce2 changes within the same block, they are
+  now verified by a low-priority background thread and submitted if they qualify.
+  Drained candidates from a block that has since changed are skipped, so this adds no
+  stale shares. On a fully loaded rig expect little to no measurable gain; the panel
+  shows the count of recovered candidates.
+
+### Notes
+- Linux: the Verus hasher's cache-line alignment pads were re-tuned for this build's
+  code size; no functional or performance effect.
+- Windows: same GPU backends, overclock controls, and flags as 0.1.297. Single-file
+  miner — NVIDIA (CUDA, sm_75 -> sm_120) and AMD (HIP) built into `wartsolver.exe`.
+  Benchmarked against 0.1.293 on the same rig: no regression.
+- Smart App Control / SmartScreen may still block the unsigned Windows exe; see the
+  bundled `README.txt`.
+
 ## 0.1.297 — 2026-11-10 · Windows x64 + Linux x64
 
 Both platforms ship the same build. No GPU, algorithm or protocol change.
