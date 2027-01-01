@@ -3,9 +3,9 @@
 Notable changes to the public **wartsolver** release bundles, newest first.
 Each version's downloads are on the [Releases](../../releases) page.
 
-## 0.1.329 — 2027-01-01 · Linux x64
+## 0.1.329 — 2027-01-01 · Windows x64 + Linux x64
 
-Linux catches up; the Windows 0.1.329 zip is being added to the same release.
+Both platforms ship the same version. Windows: same as 0.1.328 apart from the version number.
 
 ### Changed
 - Higher GPU hash rate on AMD and NVIDIA cards (about +2.5 %).
