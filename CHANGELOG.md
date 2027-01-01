@@ -3,6 +3,25 @@
 Notable changes to the public **wartsolver** release bundles, newest first.
 Each version's downloads are on the [Releases](../../releases) page.
 
+## 0.1.328 — 2027-01-01 · Windows x64
+
+Windows only; Linux stays on 0.1.299 for now.
+
+### Changed
+- Higher GPU hash rate (about +1.5 % on an RTX 3080 Ti).
+- Faster CPU Verus on Windows, tuned automatically for your CPU.
+- GUI: steadier hash rate on NVIDIA rigs (janus about +3 % on a Ryzen 9 7945HX + RTX 3080 Ti).
+- Tuning is remembered per rig, so restarts reach full speed sooner.
+
+### Fixed
+- AMD card sensors now read correctly on a mixed NVIDIA + AMD host.
+
+### Notes
+- Single-file miner: NVIDIA and AMD support built into `wartsolver.exe`.
+- After upgrading, run once with `--recalibrate` (or delete
+  `wartsolver-calibration.json`) so the calibration matches the faster CPU code.
+- Smart App Control / SmartScreen may still block the unsigned exe; see README.txt.
+
 ## 0.1.299 — 2026-11-15 · Windows x64 + Linux x64
 
 Both platforms ship the same build. No GPU, algorithm or protocol change.
