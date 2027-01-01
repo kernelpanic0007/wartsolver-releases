@@ -3,6 +3,23 @@
 Notable changes to the public **wartsolver** release bundles, newest first.
 Each version's downloads are on the [Releases](../../releases) page.
 
+## 0.1.329 — 2027-01-01 · Linux x64
+
+Linux catches up; the Windows 0.1.329 zip is being added to the same release.
+
+### Changed
+- Higher GPU hash rate on AMD and NVIDIA cards (about +2.5 %).
+- Faster CPU Verus, tuned automatically for your CPU.
+- Tuning is remembered per rig, so restarts reach full speed sooner.
+
+### Fixed
+- AMD card sensors now read correctly on a mixed NVIDIA + AMD host.
+
+### Notes
+- Single-file miner: NVIDIA and AMD support built into `wartsolver`.
+- After upgrading, run once with `--recalibrate` (or delete
+  `wartsolver-calibration.json`) so the calibration matches the faster CPU code.
+
 ## 0.1.328 — 2027-01-01 · Windows x64
 
 Windows only; Linux stays on 0.1.299 for now.
