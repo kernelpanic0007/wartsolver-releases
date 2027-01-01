@@ -3,6 +3,34 @@
 Notable changes to the public **wartsolver** release bundles, newest first.
 Each version's downloads are on the [Releases](../../releases) page.
 
+## 0.1.328 — 2027-01-01 · Windows x64
+
+Windows only; Linux stays on 0.1.299 for now.
+
+### Changed
+- **Faster GPU SHA256t.** The part of the first hash pass that does not depend on the
+  nonce is now computed once on the host instead of per nonce (extended midstate).
+  About +1.5 % GPU hash rate on an RTX 3080 Ti; kernel correctness verified.
+- **Faster CPU Verus on Windows.** VerusHash 2.2 candidates go through the new batch
+  engine, with a dedicated engine per CPU family (generic AVX2, Zen 2, Zen 3, Zen 4)
+  picked automatically at start.
+- **GUI: steadier SHA on NVIDIA rigs.** The GUI used to force an AMD-specific GPU sync
+  setting on every rig. It now applies it only when an AMD card is present. On a
+  Ryzen 9 7945HX + RTX 3080 Ti: janus +3 %, CPU Verus 77 -> 80 MH/s, and about half
+  the SHA fluctuation.
+- **Feed margin is tuned on measured janus and remembered per rig** in the
+  calibration file, so restarts skip the search.
+
+### Fixed
+- AMD card sensors now read correctly on a mixed NVIDIA + AMD host.
+
+### Notes
+- Single-file miner: NVIDIA (CUDA, sm_75 -> sm_120) and AMD (HIP, rebuilt from this
+  version's source) built into `wartsolver.exe`.
+- After upgrading, run once with `--recalibrate` (or delete
+  `wartsolver-calibration.json`) so the calibration matches the faster CPU engine.
+- Smart App Control / SmartScreen may still block the unsigned exe; see README.txt.
+
 ## 0.1.299 — 2026-11-15 · Windows x64 + Linux x64
 
 Both platforms ship the same build. No GPU, algorithm or protocol change.
